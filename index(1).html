@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#102a35" />
+<title>StockBridge — Healthcare inventory intelligence</title>
+<meta name="description" content="StockBridge helps healthcare facilities identify at-risk consumables, anticipate shortages and coordinate responsible redistribution." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#142e38;--muted:#6d8187;--teal:#087f79;--teal2:#0fa69a;--mint:#dff4ef;--bg:#f4f8f7;--line:#e3ece9;--white:#fff;--amber:#d78a25;--red:#c85c5c;--shadow:0 14px 40px rgba(18,54,59,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}.sidebar{width:252px;background:#102a35;color:#d7e8e5;padding:26px 18px;display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;z-index:5}.brand{display:flex;align-items:center;gap:11px;padding:0 10px 34px}.brand-mark{height:38px;width:38px;border-radius:13px;background:linear-gradient(135deg,#13b5a5,#08756f);display:grid;place-items:center;color:white;font-size:20px;font-weight:800}.brand strong{font:800 18px Manrope}.brand small{display:block;color:#8ca9a7;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;margin-top:2px}.nav-label{font-size:10px;color:#7d9999;text-transform:uppercase;letter-spacing:1.6px;padding:0 12px 10px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#a9c1bd;text-align:left;padding:12px 13px;border-radius:11px;display:flex;align-items:center;gap:12px;font-weight:600;font-size:13px}.nav button:hover,.nav button.active{background:#1d4248;color:#fff}.nav .ico{width:18px;text-align:center;font-size:16px}.side-bottom{margin-top:auto;border-top:1px solid #29464d;padding:18px 10px 0;color:#89a7a4;font-size:11px;line-height:1.6}.demo-pill{display:inline-flex;background:#224b4a;color:#8de1cd;border-radius:20px;padding:5px 9px;font-size:10px;font-weight:700;letter-spacing:.5px;margin-bottom:9px}.main{margin-left:252px;width:calc(100% - 252px);padding:28px 38px 50px;max-width:1600px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:27px}.crumb{font-size:12px;color:var(--muted)}.topright{display:flex;align-items:center;gap:14px}.facility-select{background:#fff;border:1px solid var(--line);padding:10px 13px;border-radius:10px;color:var(--ink);font-size:12px}.avatar{width:35px;height:35px;border-radius:50%;background:#d9eeea;color:#087f79;display:grid;place-items:center;font-weight:800;font-size:12px}.page{display:none}.page.active{display:block}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:22px}.eyebrow{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--teal);font-weight:800;margin-bottom:9px}.heading h1{font:800 clamp(25px,3vw,34px) Manrope;margin:0;letter-spacing:-1.2px}.heading p{color:var(--muted);font-size:13px;margin:8px 0 0}.btn{border:0;border-radius:10px;background:var(--teal);color:#fff;padding:11px 16px;font-weight:700;font-size:12px;box-shadow:0 5px 14px #087f7922}.btn:hover{background:#066d68}.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}.btn.ghost{background:#e8f5f2;color:var(--teal);box-shadow:none}.btn.danger{background:#fff0ef;color:var(--red);box-shadow:none}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.stat,.panel,.hero{background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:18px 19px}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px;font-weight:600}.stat-icon{height:30px;width:30px;border-radius:10px;background:#e8f5f2;display:grid;place-items:center;color:var(--teal);font-size:15px}.stat strong{display:block;font:800 27px Manrope;margin:12px 0 4px}.stat small{font-size:10px;color:var(--muted)}.positive{color:var(--teal)!important}.warning{color:var(--amber)!important}.negative{color:var(--red)!important}.hero{overflow:hidden;display:grid;grid-template-columns:1.2fr .8fr;min-height:210px;margin-bottom:18px;background:linear-gradient(110deg,#10323a,#14544f);color:#fff;border:0}.hero-copy{padding:27px 30px;position:relative;z-index:1}.hero .eyebrow{color:#78d8c5}.hero h2{font:800 24px Manrope;max-width:440px;line-height:1.25;margin:0 0 10px}.hero p{color:#c1d9d4;font-size:12px;line-height:1.7;max-width:470px;margin:0 0 18px}.hero-art{background:linear-gradient(90deg,#14544f00,#14544f22),url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1000&q=85') center/cover;min-height:210px;opacity:.78;mask-image:linear-gradient(90deg,transparent 0%,#000 24%)}.grid2{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;margin-bottom:18px}.panel{padding:20px}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:12px}.panel h3{font:700 14px Manrope;margin:0}.panel-sub{font-size:11px;color:var(--muted);margin-top:5px}.link-btn{border:0;background:transparent;color:var(--teal);font-size:11px;font-weight:700}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;color:#829398;font-size:10px;text-transform:uppercase;letter-spacing:.8px;font-weight:700;padding:10px 9px;border-bottom:1px solid var(--line)}td{font-size:11px;padding:13px 9px;border-bottom:1px solid #edf2f0}tr:last-child td{border-bottom:0}.product{display:flex;align-items:center;gap:9px}.product-icon{height:31px;width:31px;border-radius:9px;background:#e8f5f2;display:grid;place-items:center}.product strong{font-size:11px}.product small{display:block;color:var(--muted);font-size:9px;margin-top:3px}.status{display:inline-flex;padding:5px 8px;border-radius:20px;font-size:9px;font-weight:800}.status.high{background:#fff0ee;color:#bd5551}.status.medium{background:#fff6e7;color:#b47b25}.status.low{background:#e9f6f1;color:#16816f}.status.expired{background:#f2e9e9;color:#9d3c3c}.bar-row{margin:17px 0}.bar-label{display:flex;justify-content:space-between;font-size:11px;margin-bottom:7px}.bar-label span:last-child{color:var(--muted)}.bar{height:7px;background:#edf3f1;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#0b8178,#46c2a7)}.alert{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid #edf2f0}.alert:last-child{border:0}.alert-dot{height:8px;width:8px;background:#d58c2d;border-radius:50%;margin-top:4px;flex:none}.alert strong{display:block;font-size:11px}.alert small{display:block;color:var(--muted);font-size:10px;margin-top:4px;line-height:1.5}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:15px}.search{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;min-width:220px;font-size:12px;outline:none}.search:focus,input:focus,select:focus{border-color:#68bcb0;box-shadow:0 0 0 3px #0fa69a18;outline:none}.select{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;font-size:12px;color:var(--ink)}.table-panel{padding:6px 18px 14px}.table-panel .panel-head{padding:13px 2px 3px}.tag{font-size:10px;color:var(--muted);background:#f1f6f4;padding:5px 8px;border-radius:7px}.match-card{border:1px solid var(--line);border-radius:13px;padding:16px;margin-bottom:11px;display:grid;grid-template-columns:1fr auto;gap:10px}.match-route{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:700}.match-route .arrow{color:var(--teal);font-size:17px}.match-card p{font-size:10px;color:var(--muted);line-height:1.6;margin:9px 0 0}.match-meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.match-actions{display:flex;align-items:center;gap:6px}.impact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.impact{background:linear-gradient(145deg,#fff,#f0f8f5);border:1px solid var(--line);border-radius:15px;padding:20px}.impact strong{font:800 26px Manrope;display:block;margin:10px 0 4px}.impact small{font-size:10px;color:var(--muted)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:grid;gap:6px}.field label{font-size:11px;font-weight:700;color:#526a70}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px;background:#fff;font-size:12px;color:var(--ink)}.modal-backdrop{position:fixed;inset:0;background:#0d242dcc;z-index:20;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex}.modal{background:#fff;border-radius:18px;width:min(560px,100%);padding:23px;box-shadow:0 20px 80px #0003;max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal-head h3{font:800 18px Manrope;margin:0}.close{border:0;background:#f1f5f4;border-radius:8px;height:31px;width:31px;font-size:18px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.toast{position:fixed;right:22px;bottom:22px;background:#12363b;color:#fff;padding:13px 17px;border-radius:11px;box-shadow:var(--shadow);font-size:12px;z-index:40;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}.empty{text-align:center;color:var(--muted);padding:35px 10px;font-size:12px}.footnote{font-size:10px;color:#819297;line-height:1.6;margin-top:16px}.mobile-menu{display:none}
+@media(max-width:1000px){.sidebar{width:220px}.main{margin-left:220px;width:calc(100% - 220px);padding:24px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.sidebar{transform:translateX(-100%);transition:.25s;width:260px}.sidebar.open{transform:translateX(0)}.main{margin:0;width:100%;padding:18px 15px 35px}.mobile-menu{display:inline-flex;border:0;background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-right:9px}.topbar{margin-bottom:20px}.crumb{display:flex;align-items:center}.topright .facility-select{max-width:145px}.heading{align-items:flex-start;flex-direction:column}.hero{grid-template-columns:1fr}.hero-art{display:none}.grid2{grid-template-columns:1fr}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:23px}.impact-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.match-card{grid-template-columns:1fr}.match-actions{justify-content:flex-start}.search{min-width:100%}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">S</div><div><strong>stockbridge</strong><small>Care in circulation</small></div></div>
+  <div class="nav-label">Workspace</div>
+  <nav class="nav">
+    <button class="active" data-page="overview"><span class="ico">▦</span> Overview</button>
+    <button data-page="inventory"><span class="ico">▤</span> Inventory</button>
+    <button data-page="predictions"><span class="ico">◷</span> Risk & predictions</button>
+    <button data-page="matches"><span class="ico">⇄</span> Match centre</button>
+    <button data-page="impact"><span class="ico">✳</span> Impact report</button>
+  </nav>
+  <div class="side-bottom"><span class="demo-pill">● DEMO ENVIRONMENT</span><br>StockBridge helps facilities identify at-risk consumables and coordinate responsible redistribution.<br><br>Prototype only · Fictional sample data</div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <div class="crumb"><button class="mobile-menu" id="mobileMenu">☰</button><span>Workspace&nbsp; / &nbsp;<b id="crumbPage">Overview</b></span></div>
+    <div class="topright"><select class="facility-select" id="facilityFilter"><option value="all">All facilities</option></select><div class="avatar">SB</div></div>
+  </header>
+
+  <section class="page active" id="page-overview">
+    <div class="heading"><div><div class="eyebrow">Healthcare resource intelligence</div><h1>Good afternoon. Let's prevent waste.</h1><p>A clearer picture of supplies, potential risks and opportunities to help another facility.</p></div><button class="btn" onclick="openInventoryModal()">＋ Add inventory</button></div>
+    <div class="hero"><div class="hero-copy"><div class="eyebrow">Care in circulation</div><h2>When one facility has surplus, another may have a need.</h2><p>StockBridge turns disconnected inventory information into practical, explainable recommendations — so usable supplies have a better chance of reaching where they are needed.</p><button class="btn" style="background:#d9fff3;color:#105b55" onclick="navigate('matches')">Explore potential matches&nbsp; →</button></div><div class="hero-art"></div></div>
+    <div class="stats" id="stats"></div>
+    <div class="grid2">
+      <div class="panel"><div class="panel-head"><div><h3>Inventory at a glance</h3><div class="panel-sub">Sample stock by product · All facilities</div></div><button class="link-btn" onclick="navigate('inventory')">View inventory →</button></div><div id="inventoryPreview"></div></div>
+      <div class="panel"><div class="panel-head"><div><h3>Needs attention</h3><div class="panel-sub">Signals generated from current demo records</div></div><span class="tag">Live demo</span></div><div id="alerts"></div></div>
+    </div>
+    <p class="footnote">All facility names, quantities and dates in this demo are fictional. Risk estimates are rule-based illustrations, not validated clinical or operational forecasts.</p>
+  </section>
+
+  <section class="page" id="page-inventory">
+    <div class="heading"><div><div class="eyebrow">Stock records</div><h1>Inventory</h1><p>Keep a traceable record of consumables, batches, quantities and expiry dates.</p></div><button class="btn" onclick="openInventoryModal()">＋ Add inventory</button></div>
+    <div class="toolbar"><input class="search" id="inventorySearch" placeholder="Search product or batch…" oninput="renderInventory()"><select class="select" id="inventoryRiskFilter" onchange="renderInventory()"><option value="all">All risk levels</option><option value="high">High risk</option><option value="medium">Medium risk</option><option value="low">Low risk</option><option value="expired">Expired</option></select></div>
+    <div class="panel table-panel"><div class="panel-head"><div><h3>Inventory records</h3><div class="panel-sub">Batch-level records across participating facilities</div></div><span class="tag" id="recordCount">0 records</span></div><div class="table-wrap"><table><thead><tr><th>Product / batch</th><th>Facility</th><th>Quantity</th><th>Weekly use</th><th>Expiry</th><th>Risk</th><th></th></tr></thead><tbody id="inventoryRows"></tbody></table></div></div>
+    <p class="footnote">Use only approved, traceable inventory records. The prototype does not validate product quality, cold-chain status, sterility or legal transfer eligibility.</p>
+  </section>
+
+  <section class="page" id="page-predictions">
+    <div class="heading"><div><div class="eyebrow">Decision support</div><h1>Risk & predictions</h1><p>Transparent baseline calculations flag batches that may remain unused before expiry.</p></div><span class="tag">Rule-based baseline · Not ML</span></div>
+    <div class="stats" id="predictionStats"></div>
+    <div class="panel"><div class="panel-head"><div><h3>Batch-level risk assessment</h3><div class="panel-sub">Projected remaining quantity at expiry, based on average weekly use</div></div></div><div class="table-wrap"><table><thead><tr><th>Product</th><th>Facility</th><th>Days to expiry</th><th>Expected use</th><th>Projected remaining</th><th>Signal</th></tr></thead><tbody id="predictionRows"></tbody></table></div></div>
+    <p class="footnote">Calculation assumes constant weekly usage and no replenishment, returns or stock transfers. It is a simple heuristic for demonstrating workflow, not a trained forecasting model.</p>
+  </section>
+
+  <section class="page" id="page-matches">
+    <div class="heading"><div><div class="eyebrow">Surplus meets potential need</div><h1>Match centre</h1><p>Review explainable suggestions for moving eligible supplies between facilities.</p></div><span class="tag">Human approval required</span></div>
+    <div class="panel"><div class="panel-head"><div><h3>Potential redistribution opportunities</h3><div class="panel-sub">Same product, projected surplus and a receiving facility with a potential shortfall</div></div><button class="btn secondary" onclick="renderMatches()">↻ Refresh</button></div><div id="matchesList"></div></div>
+    <p class="footnote">A match is a recommendation only. Before any real transfer, authorised staff must verify product identity, batch, condition, expiry, storage, transport, traceability and all applicable rules. Never redistribute compromised, recalled, expired or otherwise ineligible products.</p>
+  </section>
+
+  <section class="page" id="page-impact">
+    <div class="heading"><div><div class="eyebrow">Measured, not assumed</div><h1>Impact report</h1><p>Track activity recorded in this demo. Estimates are not evidence of real-world waste prevention.</p></div><button class="btn secondary" onclick="exportData()">↓ Export data</button></div>
+    <div class="impact-grid" id="impactStats"></div>
+    <div class="panel" style="margin-top:16px"><div class="panel-head"><div><h3>Transfer activity</h3><div class="panel-sub">Approved and recorded transfers in this browser session</div></div></div><div id="transferList"></div></div>
+    <p class="footnote">Impact metrics are based only on transfer records created in this prototype. No environmental impact factor or actual avoided-waste claim is inferred.</p>
+  </section>
+</main>
+</div>
+
+<div class="modal-backdrop" id="inventoryModal">
+ <div class="modal">
+  <div class="modal-head"><h3>Add inventory batch</h3><button class="close" onclick="closeModal('inventoryModal')">×</button></div>
+  <form id="inventoryForm">
+   <div class="form-grid">
+    <div class="field"><label>Facility</label><select id="fFacility" required></select></div>
+    <div class="field"><label>Product name</label><input id="fProduct" placeholder="e.g. Examination gloves" required></div>
+    <div class="field"><label>Batch number</label><input id="fBatch" placeholder="e.g. GLOVE-2026-01" required></div>
+    <div class="field"><label>Quantity (units)</label><input id="fQuantity" type="number" min="1" required></div>
+    <div class="field"><label>Expiry date</label><input id="fExpiry" type="date" required></div>
+    <div class="field"><label>Average weekly usage</label><input id="fUsage" type="number" min="0" step=".1" required></div>
+    <div class="field"><label>Minimum stock threshold</label><input id="fMinimum" type="number" min="0" value="0" required></div>
+    <div class="field"><label>Category</label><select id="fCategory"><option value="medical_consumable">Medical consumable</option><option value="protective_equipment">Protective equipment</option><option value="diagnostic">Diagnostic supply</option></select></div>
+   </div>
+   <div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal('inventoryModal')">Cancel</button><button class="btn" type="submit">Save batch</button></div>
+  </form>
+ </div>
+</div>
+<div class="modal-backdrop" id="transferModal">
+ <div class="modal"><div class="modal-head"><h3>Review transfer request</h3><button class="close" onclick="closeModal('transferModal')">×</button></div><div id="transferDetails"></div><div class="modal-actions"><button class="btn secondary" onclick="closeModal('transferModal')">Cancel</button><button class="btn" id="approveTransfer">Approve demo transfer</button></div></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const today = new Date(); today.setHours(0,0,0,0);
+const dateOffset = n => {const d=new Date(today);d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const initialFacilities=[
+ {id:'FAC-A',name:'Harbour Community Clinic',location:'Lagos'},
+ {id:'FAC-B',name:'Unity Primary Health Centre',location:'Lagos'},
+ {id:'FAC-C',name:'Greenfield Medical Centre',location:'Epe'}
+];
+const initialInventory=[
+ {id:'INV-001',facilityId:'FAC-A',product:'Examination gloves',category:'medical_consumable',batch:'DEMO-GLOVE-A1',quantity:500,expiry:dateOffset(90),weeklyUsage:40,minimum:100},
+ {id:'INV-002',facilityId:'FAC-B',product:'Examination gloves',category:'medical_consumable',batch:'DEMO-GLOVE-B1',quantity:40,expiry:dateOffset(210),weeklyUsage:55,minimum:120},
+ {id:'INV-003',facilityId:'FAC-C',product:'Examination gloves',category:'medical_consumable',batch:'DEMO-GLOVE-C1',quantity:200,expiry:dateOffset(160),weeklyUsage:25,minimum:80},
+ {id:'INV-004',facilityId:'FAC-A',product:'Surgical masks',category:'protective_equipment',batch:'DEMO-MASK-A1',quantity:300,expiry:dateOffset(24),weeklyUsage:25,minimum:70},
+ {id:'INV-005',facilityId:'FAC-B',product:'Examination gowns',category:'protective_equipment',batch:'DEMO-GOWN-B1',quantity:75,expiry:dateOffset(180),weeklyUsage:22,minimum:60},
+ {id:'INV-006',facilityId:'FAC-C',product:'Surgical masks',category:'protective_equipment',batch:'DEMO-MASK-C1',quantity:120,expiry:dateOffset(100),weeklyUsage:18,minimum:60}
+];
+let facilities=load('sb_facilities',initialFacilities), inventory=load('sb_inventory',initialInventory), transfers=load('sb_transfers',[]);
+let activeFacility='all', pendingMatch=null;
+function load(k,fallback){try{return JSON.parse(localStorage.getItem(k))||fallback}catch{return fallback}}
+function save(){localStorage.setItem('sb_facilities',JSON.stringify(facilities));localStorage.setItem('sb_inventory',JSON.stringify(inventory));localStorage.setItem('sb_transfers',JSON.stringify(transfers))}
+function facility(id){return facilities.find(f=>f.id===id)?.name||id}
+function daysLeft(date){return Math.ceil((new Date(date+'T00:00:00')-today)/86400000)}
+function assess(item){
+ const days=daysLeft(item.expiry), expected=Math.max(days,0)/7*Number(item.weeklyUsage||0), remaining=Math.max(Number(item.quantity)-expected,0);
+ let risk=days<0?'expired':(days<=30&&remaining>0?'high':(remaining>=item.quantity*.25&&remaining>0?'medium':'low'));
+ return {days,expected:Math.round(expected*10)/10,remaining:Math.round(remaining*10)/10,risk};
+}
+function matches(){
+ let out=[];
+ inventory.forEach(s=>{
+  const sr=assess(s), surplus=Math.floor(sr.remaining);
+  if(surplus<=0||sr.days<=0)return;
+  inventory.forEach(d=>{
+   if(d.facilityId===s.facilityId||d.product.toLowerCase()!==s.product.toLowerCase())return;
+   const need=Math.max(Number(d.minimum)-Number(d.quantity),Math.ceil(Number(d.weeklyUsage)*2-Number(d.quantity)),0);
+   if(need<=0)return;
+   const qty=Math.min(surplus,need);
+   if(qty>0)out.push({supply:s,demand:d,qty,surplus,need,days:sr.days});
+  });
+ });
+ return out;
+}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2600)}
+function navigate(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.getElementById('crumbPage').textContent=({overview:'Overview',inventory:'Inventory',predictions:'Risk & predictions',matches:'Match centre',impact:'Impact report'})[page];document.getElementById('sidebar').classList.remove('open');if(page==='inventory')renderInventory();if(page==='predictions')renderPredictions();if(page==='matches')renderMatches();if(page==='impact')renderImpact()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
+document.getElementById('mobileMenu').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+document.getElementById('facilityFilter').addEventListener('change',e=>{activeFacility=e.target.value;renderAll()});
+function filtered(){return inventory.filter(i=>activeFacility==='all'||i.facilityId===activeFacility)}
+function fillFacilityOptions(){const opts=facilities.map(f=>`<option value="${f.id}">${f.name}</option>`).join('');document.getElementById('facilityFilter').innerHTML='<option value="all">All facilities</option>'+opts;document.getElementById('fFacility').innerHTML=opts}
+function riskBadge(r){return `<span class="status ${r}">${r.toUpperCase()}</span>`}
+function renderOverview(){
+ const items=filtered(), risks=items.map(assess), high=risks.filter(r=>r.risk==='high').length, med=risks.filter(r=>r.risk==='medium').length, exp=risks.filter(r=>r.risk==='expired').length, total=items.reduce((a,b)=>a+Number(b.quantity),0);
+ const cards=[['Tracked units',total.toLocaleString(),'Across visible batches','▤'],['Inventory batches',items.length,'Traceable stock records','▦'],['High-risk batches',high+exp,'Expiry risk needs review','⚑'],['Potential matches',matches().filter(m=>items.some(i=>i.id===m.supply.id||i.id===m.demand.id)).length,'Suggested opportunities','⇄']];
+ document.getElementById('stats').innerHTML=cards.map((c,i)=>`<div class="stat"><div class="stat-top">${c[0]}<span class="stat-icon">${c[3]}</span></div><strong>${c[1]}</strong><small class="${i===2&&c[1]>0?'negative':i===3?'positive':''}">${c[2]}</small></div>`).join('');
+ const groups={};items.forEach(i=>groups[i.product]=(groups[i.product]||0)+Number(i.quantity));
+ document.getElementById('inventoryPreview').innerHTML=Object.entries(groups).map(([name,q])=>`<div class="bar-row"><div class="bar-label"><strong>${name}</strong><span>${q.toLocaleString()} units</span></div><div class="bar"><i style="width:${Math.min(100,q/Math.max(...Object.values(groups))*100)}%"></i></div></div>`).join('')||'<div class="empty">No inventory records yet.</div>';
+ const alerts=items.map(i=>({...i,r:assess(i)})).filter(i=>['high','expired','medium'].includes(i.r.risk)).sort((a,b)=>a.r.days-b.r.days).slice(0,5);
+ document.getElementById('alerts').innerHTML=alerts.map(i=>`<div class="alert"><span class="alert-dot" style="background:${i.r.risk==='high'||i.r.risk==='expired'?'#c85c5c':'#d58c2d'}"></span><div><strong>${i.product} · ${i.r.risk==='expired'?'Expired':i.r.days+' days to expiry'}</strong><small>${facility(i.facilityId)} · ${i.quantity} units · ${i.r.remaining} projected remaining</small></div></div>`).join('')||'<div class="empty">No immediate risk signals in this view.</div>';
+}
+function renderInventory(){
+ const q=(document.getElementById('inventorySearch')?.value||'').toLowerCase(), rf=document.getElementById('inventoryRiskFilter')?.value||'all';
+ const rows=filtered().filter(i=>(i.product+' '+i.batch).toLowerCase().includes(q)).filter(i=>rf==='all'||assess(i).risk===rf);
+ document.getElementById('recordCount').textContent=rows.length+' records';
+ document.getElementById('inventoryRows').innerHTML=rows.map(i=>{const r=assess(i);return `<tr><td><div class="product"><span class="product-icon">✚</span><div><strong>${i.product}</strong><small>${i.batch}</small></div></div></td><td>${facility(i.facilityId)}</td><td><b>${i.quantity.toLocaleString()}</b></td><td>${i.weeklyUsage}</td><td>${new Date(i.expiry+'T00:00:00').toLocaleDateString()}</td><td>${riskBadge(r.risk)}</td><td><button class="link-btn" onclick="deleteInventory('${i.id}')">Remove</button></td></tr>`}).join('')||'<tr><td colspan="7" class="empty">No matching inventory records.</td></tr>';
+}
+function renderPredictions(){
+ const items=filtered(), rs=items.map(i=>({...i,r:assess(i)})), high=rs.filter(x=>x.r.risk==='high'||x.r.risk==='expired').length, projected=rs.reduce((a,x)=>a+x.r.remaining,0);
+ document.getElementById('predictionStats').innerHTML=[['Batches reviewed',rs.length],['Needs review',high],['Projected remaining units',Math.round(projected).toLocaleString()]].map((x,i)=>`<div class="stat"><div class="stat-top">${x[0]}<span class="stat-icon">${['▤','⚑','◷'][i]}</span></div><strong>${x[1]}</strong><small>${['Current selected scope','High risk or already expired','Across listed batches at expiry'][i]}</small></div>`).join('');
+ document.getElementById('predictionRows').innerHTML=rs.map(x=>`<tr><td><b>${x.product}</b><div class="panel-sub">${x.batch}</div></td><td>${facility(x.facilityId)}</td><td>${x.r.days}</td><td>${x.r.expected}</td><td><b>${x.r.remaining}</b></td><td>${riskBadge(x.r.risk)}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">No records.</td></tr>';
+}
+function renderMatches(){
+ const ms=matches().filter(m=>activeFacility==='all'||m.supply.facilityId===activeFacility||m.demand.facilityId===activeFacility);
+ document.getElementById('matchesList').innerHTML=ms.map((m,i)=>`<div class="match-card"><div><div class="match-route"><span>${facility(m.supply.facilityId)}</span><span class="arrow">→</span><span>${facility(m.demand.facilityId)}</span></div><p><b>${m.qty} ${m.supply.product}</b> may be available for redistribution. ${m.supply.facilityId} has an estimated ${m.surplus} units remaining at expiry; ${m.demand.facilityId} has a projected shortfall of ${m.need} units.</p><div class="match-meta"><span class="tag">${m.days} days to expiry</span><span class="tag">Batch ${m.supply.batch}</span><span class="tag">Human review required</span></div></div><div class="match-actions"><button class="btn" onclick="reviewMatch(${i},'${m.supply.id}','${m.demand.id}',${m.qty})">Review match</button></div></div>`).join('')||'<div class="empty">No potential matches found for this view. Add matching products across facilities, or adjust quantities and usage to generate opportunities.</div>';
+ window._visibleMatches=ms;
+}
+function reviewMatch(index,sid,did,qty){
+ const s=inventory.find(i=>i.id===sid),d=inventory.find(i=>i.id===did);if(!s||!d)return;
+ pendingMatch={sid,did,qty};
+ document.getElementById('transferDetails').innerHTML=`<p style="font-size:12px;line-height:1.7;color:#5f7478">This is a simulated approval workflow. Review the details before recording the demo transfer.</p><div class="impact" style="margin:12px 0"><b>${s.product}</b><p style="font-size:11px">From: ${facility(s.facilityId)}<br>To: ${facility(d.facilityId)}<br>Batch: ${s.batch}<br>Proposed quantity: <b>${qty} units</b><br>Expiry: ${new Date(s.expiry+'T00:00:00').toLocaleDateString()}</p></div><p style="font-size:11px;color:#a34e4e">Demo only: real transfers require authorised review of quality, batch traceability, storage, transport and applicable rules.</p>`;
+ document.getElementById('transferModal').classList.add('open');
+ document.getElementById('approveTransfer').onclick=()=>approveTransfer();
+}
+function approveTransfer(){
+ if(!pendingMatch)return;const s=inventory.find(i=>i.id===pendingMatch.sid),d=inventory.find(i=>i.id===pendingMatch.did);if(!s||!d)return;
+ const qty=Math.min(pendingMatch.qty,s.quantity);if(qty<=0)return;
+ s.quantity-=qty;d.quantity+=qty;
+ transfers.push({id:'TR-'+Date.now(),product:s.product,from:s.facilityId,to:d.facilityId,quantity:qty,batch:s.batch,date:new Date().toISOString()});
+ save();closeModal('transferModal');pendingMatch=null;renderAll();renderMatches();toast('Demo transfer recorded. Inventory updated.');
+}
+function renderImpact(){
+ const units=transfers.reduce((a,t)=>a+t.quantity,0);
+ document.getElementById('impactStats').innerHTML=[['Demo transfers recorded',transfers.length,'Approved in this browser'],['Units moved',units.toLocaleString(),'Recorded transfer quantities'],['Facilities connected',new Set(transfers.flatMap(t=>[t.from,t.to])).size,'Unique facilities in transfers']].map((x,i)=>`<div class="impact"><small>${x[0]}</small><strong>${x[1]}</strong><small>${x[2]}</small></div>`).join('');
+ document.getElementById('transferList').innerHTML=transfers.length?`<div class="table-wrap"><table><thead><tr><th>Product</th><th>Route</th><th>Quantity</th><th>Batch</th><th>Date</th></tr></thead><tbody>${transfers.slice().reverse().map(t=>`<tr><td>${t.product}</td><td>${facility(t.from)} → ${facility(t.to)}</td><td>${t.quantity}</td><td>${t.batch}</td><td>${new Date(t.date).toLocaleDateString()}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No transfers recorded yet. Review a suggested match to test the workflow.</div>';
+}
+function renderAll(){renderOverview();if(document.getElementById('page-inventory').classList.contains('active'))renderInventory();if(document.getElementById('page-predictions').classList.contains('active'))renderPredictions();if(document.getElementById('page-matches').classList.contains('active'))renderMatches();if(document.getElementById('page-impact').classList.contains('active'))renderImpact()}
+function openInventoryModal(){document.getElementById('inventoryModal').classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+document.querySelectorAll('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
+document.getElementById('inventoryForm').addEventListener('submit',e=>{
+ e.preventDefault();const item={id:'INV-'+Math.random().toString(36).slice(2,8).toUpperCase(),facilityId:document.getElementById('fFacility').value,product:document.getElementById('fProduct').value.trim(),category:document.getElementById('fCategory').value,batch:document.getElementById('fBatch').value.trim(),quantity:Number(document.getElementById('fQuantity').value),expiry:document.getElementById('fExpiry').value,weeklyUsage:Number(document.getElementById('fUsage').value),minimum:Number(document.getElementById('fMinimum').value)};
+ if(new Date(item.expiry+'T00:00:00')<today){toast('Expiry date cannot be in the past for a new batch.');return}
+ inventory.push(item);save();e.target.reset();closeModal('inventoryModal');renderAll();toast('Inventory batch added.');
+});
+function deleteInventory(id){if(!confirm('Remove this demo inventory record?'))return;inventory=inventory.filter(i=>i.id!==id);save();renderAll();toast('Inventory record removed.')}
+function exportData(){const blob=new Blob([JSON.stringify({facilities,inventory,transfers,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='stockbridge-demo-data.json';a.click();URL.revokeObjectURL(a.href)}
+fillFacilityOptions();renderAll();
+</script>
+</body>
+</html>
